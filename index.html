@@ -59,6 +59,9 @@ function demoCheckout(e) {
     return sum + product.price * item.qty;
   }, 0);
 
+  cart = [];
+  updateCart();
+
   document.getElementById("checkout-area").innerHTML = `
     <div class="notice">
       <h2>GRIP FORCE</h2>
@@ -69,10 +72,6 @@ function demoCheckout(e) {
       <p>Demo only — no payment was taken.</p>
     </div>
   `;
-
-  cart = [];
-  updateCart();
-  setTimeout(closeCart, 2000);
 }function toast(msg){let t=document.getElementById("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",1900)}
 document.getElementById("year").textContent=new Date().getFullYear();renderProducts();updateCart();
 renderProducts();</script>
