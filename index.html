@@ -44,7 +44,35 @@ function addToCart(id){let item=cart.find(x=>x.id===id);if(item)item.qty++;else 
 function changeQty(id,d){let item=cart.find(x=>x.id===id);if(!item)return;item.qty+=d;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);updateCart()}
 function updateCart(){let count=cart.reduce((s,x)=>s+x.qty,0);document.getElementById("count").textContent=count;let box=document.getElementById("cart-items"),summary=document.getElementById("cart-summary"),checkout=document.getElementById("checkout-area");if(!cart.length){box.innerHTML='<div class="empty">Your cart is empty.<br>Find your grip in the collection.</div>';summary.innerHTML="";checkout.innerHTML="";return}box.innerHTML=cart.map(x=>{let p=products.find(y=>y.id===x.id);return `<div class="cart-line"><div><b>${p.name}</b><small>${money(p.price)} each</small><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><span>${x.qty}</span><button onclick="changeQty(${p.id},1)">+</button></div></div><b>${money(p.price*x.qty)}</b></div>`}).join("");let total=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);summary.innerHTML=`<div class="total"><span>Subtotal</span><span>${money(total)}</span></div><div class="muted" style="font-size:12px">Shipping and taxes are not included in this demo.</div>`;checkout.innerHTML=`<div class="notice" style="margin-top:15px">Demo checkout only: this preview does not take payments or send orders. Don't enter real personal or payment details.</div><form class="checkout-form" onsubmit="demoCheckout(event)"><label>Demo name<input required placeholder="Your name" autocomplete="off"></label><label>iPhone model<select required><option value="">Choose your iPhone model</option><option>iPhone 17 Pro Max</option><option>iPhone 17 Pro</option><option>iPhone 17</option><option>iPhone 16 Pro Max</option><option>iPhone 16 Pro</option><option>iPhone 16</option><option>Other / confirm model later</option></select></label><button class="btn" type="submit"> PLACE ORDER</button></form>`}
 function openCart(){document.getElementById("overlay").classList.add("show");updateCart()}function closeCart(){document.getElementById("overlay").classList.remove("show")}
-function demoCheckout(e){
+function demoCheckout(e) {
+  e.preventDefault();
+
+  const orderNumber = "GF-" + Math.floor(10000 + Math.random() * 90000);
+
+  const orderItems = cart.map(item => {
+    const product = products.find(p => p.id === item.id);
+    return `${product.name} x ${item.qty}`;
+  }).join(", ");
+
+  const total = cart.reduce((sum, item) => {
+    const product = products.find(p => p.id === item.id);
+    return sum + product.price * item.qty;
+  }, 0);
+
+  document.getElementById("checkout-area").innerHTML = `
+    <div class="notice">
+      <h2>GRIP FORCE</h2>
+      <h3>ORDER CONFIRMED!</h3>
+      <p>Order number: ${orderNumber}</p>
+      <p>${orderItems}</p>
+      <p>Total: ${money(total)}</p>
+      <p>Demo only — no payment was taken.</p>
+    </div>
+  `;
+
+  cart = [];
+  updateCart();
+}
 e.preventDefault();
 const orderNumber = "GF-" + Math.floor(10000 + Math.random() * 90000);
 toast("GRIP FORCE order " + orderNumber + " confirmed! Demo only — no payment taken.");
