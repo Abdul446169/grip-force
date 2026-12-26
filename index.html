@@ -33,12 +33,12 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 <div class="toast" id="toast"></div>
 <script>
 const products=[
- {id:1,name:"GF Core Case",desc:"A clean everyday look in signature Grip Force black.",price:25.00,image:"core-case.png"},
- {id:2,name:"GF Force Blue",desc:"A bold blue finish with sporty tech energy.",price:25.00,image:"grip%20force%20blue_%20maximum%20grip.png"},{id:3,name:"GF Clear Guard",desc:"A clean, understated look with a clear-case vibe.",price:25.00,style:"clear"},
+ {{id:1,name:"GF Core Case",desc:"A clean everyday look in signature Grip Force black.",price:25.00,image:"core-case.png"},
+ {id:2,name:"GF Force Blue",desc:"A bold blue finish with sporty tech energy.",price:25.00,image:"grip%20force%20blue_%20maximum%20grip.png"},
+ {id:3,name:"GF Clear Guard",desc:"A clean, understated look with a clear-case vibe.",price:25.00,style:"clear"},
  {id:4,name:"GF SHADOW",desc:"Matte black styling with electric-blue Grip Force details.",price:25.00,image:"GRIP%20FORCE%20GF%20SHADOW%20Showcase.png"},
  {id:5,name:"GF VOLTAGE",desc:"Electric-blue lightning design with a bold black finish.",price:25.00,image:"Electric%20Blue%20Grip%20Force%20Case%20Ad.png"}
-];
-let cart=[];
+];let cart=[];
 const money=n=>"$"+n.toFixed(2);
 function renderProducts(){document.getElementById("products").innerHTML=products.map(p=>`<article class="product"><div class="product-art">${p.image?`<img src="${p.image}" alt="${p.name} product design">`:`<div class="case ${p.style}"></div>`}</div><div class="product-info"><h3>${p.name}</h3><p>${p.desc}</p><div class="product-bottom"><span class="price">${money(p.price)}</span><button class="btn small" onclick="addToCart(${p.id})">ADD TO CART</button></div></div></article>`).join("")}
 function addToCart(id){let item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});updateCart();toast("Added to your cart")}
