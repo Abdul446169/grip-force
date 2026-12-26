@@ -72,15 +72,8 @@ function demoCheckout(e) {
 
   cart = [];
   updateCart();
-}
-e.preventDefault();
-const orderNumber = "GF-" + Math.floor(10000 + Math.random() * 90000);
-toast("GRIP FORCE order " + orderNumber + " confirmed! Demo only — no payment taken.");
-cart=[];
-updateCart();
-setTimeout(closeCart,2000);
-}
-function toast(msg){let t=document.getElementById("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",1900)}
+  setTimeout(closeCart, 2000);
+}function toast(msg){let t=document.getElementById("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",1900)}
 document.getElementById("year").textContent=new Date().getFullYear();renderProducts();updateCart();
 renderProducts();</script>
 </body></html>
