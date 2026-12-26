@@ -32,7 +32,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 <div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()"><aside class="drawer"><div class="drawer-head"><h2>Your cart</h2><button class="x" onclick="closeCart()" aria-label="Close cart">×</button></div><div id="cart-items"></div><div id="cart-summary"></div><div id="checkout-area"></div></aside></div>
 <div class="toast" id="toast"></div>
 <script>
-const products=[
+ const products=[
  {id:1,name:"GF Core Case",desc:"A clean everyday look in signature Grip Force black.",price:25.00,image:"core-case.png"},
  {id:2,name:"GF Force Blue",desc:"A bold blue finish with sporty tech energy.",price:25.00,image:"grip%20force%20blue_%20maximum%20grip.png"},
  {id:3,name:"GF Clear Guard",desc:"A clean, understated look with a clear-case vibe.",price:25.00,style:"clear"},
@@ -48,5 +48,5 @@ function openCart(){document.getElementById("overlay").classList.add("show");upd
 function demoCheckout(e){e.preventDefault();toast("Demo order complete — no payment was taken.");cart=[];updateCart();setTimeout(closeCart,1200)}
 function toast(msg){let t=document.getElementById("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",1900)}
 document.getElementById("year").textContent=new Date().getFullYear();renderProducts();updateCart();
-</script>
+renderProducts();</script>
 </body></html>
