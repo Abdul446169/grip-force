@@ -18,6 +18,28 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 @media(max-width:760px){.hero-grid{grid-template-columns:1fr}.hero{padding-top:55px}.hero-art{min-height:260px}.products{grid-template-columns:1fr 1fr}.features{grid-template-columns:1fr}.navlinks{display:none}.section-head h2{font-size:28px}}
 @media(max-width:480px){.products{grid-template-columns:1fr}.product-art{height:200px}.hero h1{letter-spacing:-2px}}
 </style>
+ .about {
+  background: #080d18;
+  padding: 60px 25px;
+  text-align: center;
+  border-top: 2px solid #087cff;
+}
+
+.about h2 {
+  color: #087cff;
+  font-size: 32px;
+  font-weight: 900;
+  margin-bottom: 15px;
+}
+
+.about h3 {
+  color: white;
+  margin-bottom: 18px;
+}
+
+.about p {
+  color: #cbd5e1;
+  line-height: 1.7;
 <meta name=description=content='Shop GRIP FORCE premium phone cases. Discover bold designsincludingGF Shadow and GF Voltage.'>
 </head> 
 <body>
@@ -32,7 +54,9 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   <h2>ABOUT GRIP FORCE</h2>
   <h3>BUILT FOR PROTECTION. DESIGNED FOR STYLE.</h3>
   <p>At GRIP FORCE, we combine bold designs, everyday protection and sporty tech-inspired style.</p>
-  <p><strong>GRIP FORCE — OWN YOUR GRIP.</strong></p>
+  <p><strong>GRIP FORCE — OWN YOUR GRIP.</strong></p>max-width: 650px;
+  margin: 12px auto;
+}
 </section>
 <footer><div class="wrap footer-row"><div><b class="brand">GRIP <span style="color:#48a0ff">FORCE</span></b><div style="margin-top:8px">Phone cases with a stronger point of view.</div></div><div>© <span id="year"></span> GRIP FORCE · Demo storefront</div></div></footer>
 <div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()"><aside class="drawer"><div class="drawer-head"><h2>Your cart</h2><button class="x" onclick="closeCart()" aria-label="Close cart">×</button></div><div id="cart-items"></div><div id="cart-summary"></div><div id="checkout-area"></div></aside></div>
